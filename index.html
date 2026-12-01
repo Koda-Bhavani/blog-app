@@ -1,11 +1,39 @@
 <link rel="stylesheet" href="style.css">
-<h1>Welcome to My Blog App</h1>
-<a href="index.html">Home</a> |
+<h1>All Blogs</h1>
+
+<div id="welcome"></div>
+<br>
+<a href="create-blog.html">+ Create New Blog</a> |
 <a href="login.html">Login</a> |
-<a href="register.html">Register</a> |
-<a href="dashboard.html">Dashboard</a> |
-<a href="create-blog.html">Create Blog</a>
+<a href="register.html">Register</a>
 <hr>
-<h2>Latest Blogs</h2>
-<p>1. My First Blog - Learn HTML, CSS, JS</p>
-<p>2. Why Blogging is Important?</p>
+
+<div id="blogs">Loading blogs...</div>
+
+<script>
+async function loadBlogs(){
+  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  if(user.name){
+    document.getElementById('welcome').innerHTML = '<b>Hi ' + user.name + '! 👋</b>';
+  }
+
+  const res = await fetch('http://localhost:5000/api/blogs');
+  const blogs = await res.json();
+
+  if(blogs.length === 0){
+    document.getElementById('blogs').innerHTML = 'Inka blogs levu. Create chey Bhavani!';
+    return;
+  }
+
+  let html = '';
+  blogs.forEach(b => {
+    html += '<div style="border:1px solid #ccc; padding:10px; margin:10px;">'
+         + '<h3>' + b.title + '</h3>'
+         + '<p>' + b.content + '</p>'
+         + '<small>By: ' + (b.author || 'Bhavani') + '</small>'
+         + '</div>';
+  });
+  document.getElementById('blogs').innerHTML = html;
+}
+loadBlogs();
+</script>

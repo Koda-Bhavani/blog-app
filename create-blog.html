@@ -1,7 +1,29 @@
 <link rel="stylesheet" href="style.css">
 <h1>Create Blog</h1>
-<input type="text" placeholder="Blog Title" style="width:300px"><br><br>
-<textarea placeholder="Write your blog here..." rows="10" cols="40"></textarea><br><br>
-<button>Publish Blog</button>
-<br><br>
+<input id="title" type="text" placeholder="Blog Title" style="width:300px"><br><br>
+<textarea id="content" placeholder="Write your blog here..." rows="10" cols="40"></textarea><br><br>
+<button onclick="createBlog()">Publish Blog</button><br><br>
 <a href="index.html">Back to Home</a>
+
+<script>
+async function createBlog(){
+  const title = document.getElementById('title').value;
+  const content = document.getElementById('content').value;
+
+  if(!title || !content){
+    alert('Title & Content rendu petti Bhavani!');
+    return;
+  }
+
+  const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+  const res = await fetch('http://localhost:5000/api/blogs', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title, content, author: user.name || 'Bhavani' })
+  });
+  const data = await res.json();
+  alert('Blog Created Successfully!');
+  window.location.href = 'index.html';
+}
+</script>
