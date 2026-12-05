@@ -1,5 +1,11 @@
-body { font-family: Arial; background: #f2f2f2; text-align: center; padding: 20px; }
-h1 { color: #6a1b9a; }
-a { text-decoration: none; color: #6a1b9a; font-weight: bold; margin: 5px; }
-input, textarea { padding: 10px; width: 300px; border: 1px solid #ccc; border-radius: 8px; }
-button { padding: 10px 20px; background: #6a1b9a; color: white; border: none; border-radius: 8px; cursor: pointer; }
+body{font-family:Arial;margin:0;background:#fdf2f8}
+nav{background:#be185d;color:white;padding:15px;display:flex;justify-content:space-between}
+nav a{color:white;text-decoration:none;margin:0 10px}
+.hero{text-align:center;padding:50px}
+.hero h1{font-size:40px;color:#be185d}
+.btn,.form-box button{background:#be185d;color:white;padding:12px 25px;border-radius:20px;text-decoration:none;border:none;cursor:pointer;font-size:16px}
+.cards{display:flex;gap:20px;justify-content:center;padding:20px;flex-wrap:wrap}
+.card{background:white;padding:20px;border-radius:15px;width:250px;box-shadow:0 4px 10px #ddd}
+.form-box{background:white;width:350px;margin:50px auto;padding:30px;border-radius:15px;text-align:center;box-shadow:0 4px 10px #ddd}
+.form-box input,.form-box textarea{width:90%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:10px}
+.form-box textarea{height:120px}

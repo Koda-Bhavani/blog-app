@@ -1,29 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Create Blog</title>
 <link rel="stylesheet" href="style.css">
-<h1>Create Blog</h1>
-<input id="title" type="text" placeholder="Blog Title" style="width:300px"><br><br>
-<textarea id="content" placeholder="Write your blog here..." rows="10" cols="40"></textarea><br><br>
-<button onclick="createBlog()">Publish Blog</button><br><br>
-<a href="index.html">Back to Home</a>
+</head>
+<body>
+<nav><b>💖 My Blog App</b> <a href="index.html">Home</a></nav>
+
+<div style="max-width:600px; margin:30px auto; background:white; padding:20px; border-radius:10px;">
+<h2>Create New Blog ✍️</h2>
+<p>Blog Title</p>
+<input type="text" id="blogTitle" placeholder="Title ikkada pettu" style="width:100%; padding:10px;">
+<p>Blog Content</p>
+<textarea id="blogContent" rows="12" placeholder="Nee poetry ikkada paste chey..." style="width:100%; padding:10px;"></textarea>
+<br><br>
+<button id="publishBtn" style="width:100%; padding:12px; background:#ff4d6d; color:white; border:none; border-radius:8px; font-size:16px;">Publish Blog 🚀</button>
+</div>
 
 <script>
-async function createBlog(){
-  const title = document.getElementById('title').value;
-  const content = document.getElementById('content').value;
-
-  if(!title || !content){
-    alert('Title & Content rendu petti Bhavani!');
-    return;
-  }
-
-  const user = JSON.parse(localStorage.getItem('user') || '{}');
-
-  const res = await fetch('http://localhost:5000/api/blogs', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ title, content, author: user.name || 'Bhavani' })
-  });
-  const data = await res.json();
-  alert('Blog Created Successfully!');
-  window.location.href = 'index.html';
-}
+document.getElementById("publishBtn").addEventListener("click", function(){
+  let title = document.getElementById("blogTitle").value;
+  let content = document.getElementById("blogContent").value;
+  if(!title || !content){ alert("Title & Content pettu!"); return; }
+  let blogs = JSON.parse(localStorage.getItem("blogs") || "[]");
+  blogs.push({title: title, content: content});
+  localStorage.setItem("blogs", JSON.stringify(blogs));
+  alert("Blog Published! 🎉");
+  window.location.href = "index.html";
+});
 </script>
+
+</body>
+</html>

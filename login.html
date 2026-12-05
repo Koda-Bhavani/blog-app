@@ -1,25 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
 <link rel="stylesheet" href="style.css">
-<h1>Login</h1>
-<input id="email" type="text" placeholder="Email"><br><br>
-<input id="password" type="password" placeholder="Password"><br><br>
-<button onclick="login()">Login</button><br><br>
-<a href="index.html">Back to Home</a>
+</head>
+<body>
+<nav><b>💖 My Blog App</b> <a href="index.html">Home</a></nav>
+
+<div style="max-width:400px; margin:50px auto; background:white; padding:20px; border-radius:10px; text-align:center;">
+<h2>Login 🔐</h2>
+<input type="email" id="loginEmail" placeholder="Email" style="width:90%; padding:10px; margin:8px;">
+<br>
+<input type="password" id="loginPass" placeholder="Password" style="width:90%; padding:10px; margin:8px;">
+<br><br>
+<button id="loginBtn" style="width:95%; padding:12px; background:#ff4d6d; color:white; border:none; border-radius:8px; font-size:16px;">Login</button>
+<br><br>
+<a href="register.html">Account ledha? Register chesko</a>
+</div>
 
 <script>
-async function login(){
-  const email = document.getElementById('email').value;
-  const password = document.getElementById('password').value;
+document.getElementById("loginBtn").addEventListener("click", function(){
+  let email = document.getElementById("loginEmail").value;
+  let pass = document.getElementById("loginPass").value;
+  let user = JSON.parse(localStorage.getItem("user"));
 
-  const res = await fetch('http://localhost:5000/api/login', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password })
-  });
-  const data = await res.json();
-  alert(data.message);
-  if(res.ok){
-    localStorage.setItem('user', JSON.stringify(data.user));
-    window.location.href = 'index.html';
+  if(!user){
+    alert("Mundhu Register cheyali frduu! Register page ki velthunna...");
+    window.location.href = "register.html";
+    return;
   }
-}
+  if(user.email === email && user.pass === pass){
+    localStorage.setItem("loggedIn", user.name);
+    alert("Login Success! 🎉");
+    window.location.href = "dashboard.html";
+  } else {
+    alert("Wrong Email or Password!");
+  }
+});
 </script>
+
+</body>
+</html>

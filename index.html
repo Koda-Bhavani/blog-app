@@ -1,46 +1,22 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>My Blog</title>
-<style>
-body{font-family:Arial;padding:20px;background:#f5f5f5}
-.card{background:white;padding:15px;border-radius:10px;margin-bottom:15px}
-img {
- img{width:100%;border-radius:10px}
-</style>
+<meta charset="UTF-8">
+<title>My Blog App</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>My Blog 📝</h1>
-<div id="posts">Loading...</div>
+<nav><b>💖 My Blog App</b><div><a href="index.html">Home</a> <a href="login.html">Login</a></div></nav>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const myClient = window.supabase.createClient(
-  "https://xbivbfgehrtqwooirtmn.supabase.co",
-  "sb_publishable_Qk0a66feXcAygme3Cwu1oA_90qu2aPS"
-);
+<div class="hero">
+<h1>Welcome to My Blog App ✨</h1>
+<p>Read, Write & Share Your Stories</p>
+<a class="btn" href="create-blog.html">+ Create Blog</a>
+</div>
 
-async function load(){
-  let {data, error} = await myClient.from('posts').select('*').order('created_at',{ascending:false});
-  if(error){
-    document.getElementById('posts').innerHTML = "ERROR: " + error.message;
-    return;
-  }
-  if(!data || data.length==0){
-    document.getElementById('posts').innerHTML = "No posts yet! Table khali ga undi";
-    return;
-  }
-  let html = "";
-  data.forEach(p=>{
-    html += `<div class="card">
-      <img src="${p.image_url}">
-      <h2>${p.title}</h2>
-      <p>${p.content}</p>
-    </div>`;
-  });
-  document.getElementById('posts').innerHTML = html;
-}
-load();
-</script>
+<h2 style="text-align:center">Latest Blogs</h2>
+<div class="cards" id="blogList"></div>
+
+<script src="script.js"></script>
 </body>
 </html>

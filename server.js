@@ -1,46 +1,25 @@
-const express = require('express');
-const cors = require('cors');
-const app = express();
-app.use(cors());
-app.use(express.json());
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
 
-let users = [];
-let blogs = [{ id: 1, title: "Naa Modati Blog", content: "Hello! Idi naa modati blog!" }];
+const server = http.createServer((req, res) => {
+  let filePath = req.url === '/' ? 'index.html' : req.url.slice(1);
+  let ext = path.extname(filePath);
+  let contentType = 'text/html';
+  if (ext === '.css') contentType = 'text/css';
+  if (ext === '.js') contentType = 'text/javascript';
 
-app.get('/', (req, res) => {
-  res.send('Backend is Working! Bhavani!');
+  fs.readFile(filePath, (err, data) => {
+    if (err) {
+      res.writeHead(404);
+      res.end('File Not Found');
+    } else {
+      res.writeHead(200, { 'Content-Type': contentType });
+      res.end(data);
+    }
+  });
 });
 
-// REGISTER
-app.post('/api/register', (req, res) => {
-  const { name, email, password } = req.body;
-  if (!name || !email || !password) return res.status(400).json({ message: 'Anni fill chey!' });
-  if (users.find(u => u.email === email)) return res.status(400).json({ message: 'Ee email already undi!' });
-  const newUser = { id: users.length + 1, name, email, password };
-  users.push(newUser);
-  res.json({ message: 'Registered Successfully!' });
-});
-
-// LOGIN
-app.post('/api/login', (req, res) => {
-  const { email, password } = req.body;
-  const user = users.find(u => u.email === email && u.password === password);
-  if (!user) return res.status(400).json({ message: 'Invalid Email / Password!' });
-  res.json({ message: 'Login Success!', user: { name: user.name, email: user.email } });
-});
-
-// GET BLOGS
-app.get('/api/blogs', (req, res) => {
-  res.json(blogs);
-});
-
-// CREATE BLOG
-app.post('/api/blogs', (req, res) => {
-  const newBlog = { id: blogs.length + 1, title: req.body.title, content: req.body.content };
-  blogs.push(newBlog);
-  res.json(newBlog);
-});
-
-app.listen(5000, () => {
-  console.log('Server running on http://localhost:5000');
+server.listen(3000, () => {
+  console.log("Server running on http://localhost:3000");
 });
