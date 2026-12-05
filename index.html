@@ -1,38 +1,46 @@
-<link rel="stylesheet" href="style.css">
-<h1>All Blogs</h1>
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Blog</title>
+<style>
+body{font-family:Arial;padding:20px;background:#f5f5f5}
+.card{background:white;padding:15px;border-radius:10px;margin-bottom:15px}
+img {
+ img{width:100%;border-radius:10px}
+</style>
+</head>
+<body>
+<h1>My Blog 📝</h1>
+<div id="posts">Loading...</div>
 
-<div id="welcome"></div>
-<br>
-<a href="create-blog.html">+ Create New Blog</a> |
-<a href="login.html">Login</a> |
-<a href="register.html">Register</a>
-<hr>
-
-<div id="blogs">Loading blogs...</div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-async function loadBlogs(){
-  const user = JSON.parse(localStorage.getItem('user') || '{}');
-  if(user.name){
-    document.getElementById('welcome').innerHTML = '<b>Hi ' + user.name + '! 👋</b>';
-  }
+const myClient = window.supabase.createClient(
+  "https://xbivbfgehrtqwooirtmn.supabase.co",
+  "sb_publishable_Qk0a66feXcAygme3Cwu1oA_90qu2aPS"
+);
 
-  const blogs = await res.json();
-
-  if(blogs.length === 0){
-    document.getElementById('blogs').innerHTML = 'Inka blogs levu. Create chey Bhavani!';
+async function load(){
+  let {data, error} = await myClient.from('posts').select('*').order('created_at',{ascending:false});
+  if(error){
+    document.getElementById('posts').innerHTML = "ERROR: " + error.message;
     return;
   }
-
-  let html = '';
-  blogs.forEach(b => {
-    html += '<div style="border:1px solid #ccc; padding:10px; margin:10px;">'
-         + '<h3>' + b.title + '</h3>'
-         + '<p>' + b.content + '</p>'
-         + '<small>By: ' + (b.author || 'Bhavani') + '</small>'
-         + '</div>';
+  if(!data || data.length==0){
+    document.getElementById('posts').innerHTML = "No posts yet! Table khali ga undi";
+    return;
+  }
+  let html = "";
+  data.forEach(p=>{
+    html += `<div class="card">
+      <img src="${p.image_url}">
+      <h2>${p.title}</h2>
+      <p>${p.content}</p>
+    </div>`;
   });
-  document.getElementById('blogs').innerHTML = html;
+  document.getElementById('posts').innerHTML = html;
 }
-loadBlogs();
+load();
 </script>
+</body>
+</html>
